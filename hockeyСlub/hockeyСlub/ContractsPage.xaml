@@ -1,0 +1,99 @@
+﻿<UserControl x:Class="hockeyСlub.ContractsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Text="Управление контрактами" 
+                 FontSize="18" 
+                 FontWeight="Bold" 
+                 Margin="10"/>
+
+        <!-- Форма -->
+        <Border Grid.Row="1" 
+                Background="#F8F8F8" 
+                Margin="10" 
+                Padding="10"
+                CornerRadius="5">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Сотрудник:" Grid.Column="0" Grid.Row="0" VerticalAlignment="Center" Margin="5"/>
+                <ComboBox x:Name="cmbPersons" Grid.Column="1" Grid.Row="0" Width="200" Margin="5"/>
+
+                <TextBlock Text="Дата начала:" Grid.Column="2" Grid.Row="0" VerticalAlignment="Center" Margin="5"/>
+                <DatePicker x:Name="dpStartDate" Grid.Column="3" Grid.Row="0" Width="150" Margin="5"/>
+
+                <TextBlock Text="Дата окончания:" Grid.Column="0" Grid.Row="1" VerticalAlignment="Center" Margin="5"/>
+                <DatePicker x:Name="dpEndDate" Grid.Column="1" Grid.Row="1" Width="150" Margin="5"/>
+
+                <TextBlock Text="Зарплата:" Grid.Column="2" Grid.Row="1" VerticalAlignment="Center" Margin="5"/>
+                <TextBox x:Name="txtSalary" Grid.Column="3" Grid.Row="1" Width="150" Margin="5"/>
+
+                <TextBlock Text="Тип:" Grid.Column="0" Grid.Row="2" VerticalAlignment="Center" Margin="5"/>
+                <TextBox x:Name="txtContractType" Grid.Column="1" Grid.Row="2" Width="150" Margin="5"/>
+
+                <TextBlock Text="Агент:" Grid.Column="2" Grid.Row="2" VerticalAlignment="Center" Margin="5"/>
+                <TextBox x:Name="txtAgent" Grid.Column="3" Grid.Row="2" Width="150" Margin="5"/>
+
+                <StackPanel Grid.Column="4" Grid.RowSpan="3" VerticalAlignment="Center">
+                    <Button x:Name="btnAdd" Content="Добавить" Width="100" Margin="5" Click="btnAdd_Click"/>
+                    <Button x:Name="btnUpdate" Content="Обновить" Width="100" Margin="5" Click="btnUpdate_Click"/>
+                    <Button x:Name="btnDelete" Content="Удалить" Width="100" Margin="5" Click="btnDelete_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Список контрактов -->
+        <DataGrid x:Name="contractsGrid" 
+                  Grid.Row="2" 
+                  Margin="10"
+                  AutoGenerateColumns="False"
+                  SelectionChanged="contractsGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding ContractId}" Width="50"/>
+                <DataGridTextColumn Header="Сотрудник" Width="200">
+                    <DataGridTextColumn.Binding>
+                        <MultiBinding StringFormat="{}{0} {1}">
+                            <Binding Path="Person.FirstName"/>
+                            <Binding Path="Person.LastName"/>
+                        </MultiBinding>
+                    </DataGridTextColumn.Binding>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Начало" Binding="{Binding StartDate, StringFormat=d}" Width="100"/>
+                <DataGridTextColumn Header="Окончание" Binding="{Binding EndDate, StringFormat=d}" Width="100"/>
+                <DataGridTextColumn Header="Зарплата" Binding="{Binding Salary}" Width="120"/>
+                <DataGridTextColumn Header="Тип" Binding="{Binding ContractType}" Width="120"/>
+                <DataGridTextColumn Header="Агент" Binding="{Binding AgentName}" Width="150"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Сообщения -->
+        <TextBlock x:Name="lblMessage" 
+                 Grid.Row="2"
+                 VerticalAlignment="Bottom"
+                 HorizontalAlignment="Center"
+                 Foreground="Red"
+                 Margin="10"/>
+    </Grid>
+</UserControl>

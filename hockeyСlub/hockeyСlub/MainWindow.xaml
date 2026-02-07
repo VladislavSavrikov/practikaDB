@@ -1,0 +1,86 @@
+﻿<Window
+    x:Class="hockeyСlub.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Хоккейный клуб Авангард - Система управления"
+    Width="900"
+    Height="600"
+    WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  Шапка  -->
+        <Border Height="70" Background="#2E5A88">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock
+                        FontSize="18"
+                        FontWeight="Bold"
+                        Foreground="White"
+                        Text="ХОККЕЙНЫЙ КЛУБ АВАНГАРД" />
+                    <TextBlock
+                        x:Name="txtUserInfo"
+                        FontSize="12"
+                        Foreground="#FFD700" />
+                </StackPanel>
+
+                <Button
+                    Grid.Column="2"
+                    Width="80"
+                    Margin="10"
+                    VerticalAlignment="Center"
+                    Click="btnLogout_Click"
+                    Content="Выйти" />
+            </Grid>
+        </Border>
+
+        <!--  Навигация  -->
+        <TabControl
+            x:Name="mainTabControl"
+            Grid.Row="1"
+            Background="#F0F0F0">
+
+            <!--  Вкладка для всех ролей  -->
+            <TabItem
+                Background="#2E5A88"
+                Foreground="black"
+                Header="Общая информация">
+                <StackPanel Margin="20">
+                    <TextBlock
+                        Margin="0,0,0,20"
+                        FontSize="16"
+                        FontWeight="Bold"      
+                        Text="Добро пожаловать в систему управления хоккейным клубом!" />
+                    <TextBlock FontSize="14" Text="Используйте меню навигации для доступа к функциям системы" />
+                </StackPanel>
+            </TabItem>
+
+            <!--  Вкладки будут добавляться динамически в зависимости от роли  -->
+
+        </TabControl>
+
+        <!--  Подвал  -->
+        <Border
+            Grid.Row="2"
+            Height="30"
+            Background="#2E5A88">
+            <TextBlock
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontSize="10"
+                Foreground="White"
+                Text="© 2024 Хоккейный клуб Авангард. Все права защищены." />
+        </Border>
+    </Grid>
+</Window>
